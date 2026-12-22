@@ -1,0 +1,16 @@
+--- a/src/routes/shared/api.routes.js
++++ b/src/routes/shared/api.routes.js
+@@ -1,3 +1,4 @@
++import { MAX_MARKUP_BPS } from "../../shared/commission-policy.js";
+ import { requestEmailCode, verifyEmailCode } from "../../services/email-code.service.js";
+ import { googleConfigured,startGoogle,googleCallback,finishGoogle } from '../../shared/google-flow.js';
+ import { legalDocument } from '../../shared/legal.js';
+@@ -247,7 +248,7 @@
+     version: 2,
+     termsVersion: TERMS_VERSION,
+     currency: "NGN",
+-    maxResharePercent: 20,
++    maxResharePercent: MAX_MARKUP_BPS / 100,
+     maxOfferDiscountPercent: 20,
+     digitalNativeBilling: false,
+     appleSignInAvailable: !!(process.env.APPLE_CLIENT_IDS||'').trim(),
